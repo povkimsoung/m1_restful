@@ -48,6 +48,16 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponse create(UserCreateRequest userCreateRequest) {
+
+
+         userRepository.findByUsername(userCreateRequest.username())
+                 .ifPresent((User user)-> {
+                     throw new ResponseStatusException(
+                             HttpStatus.CONFLICT,
+                             "Username already exists"
+                     );
+                         });
+
         User user = new User();
         user.setFullName(userCreateRequest.fullName());
         user.setUsername(userCreateRequest.username());
